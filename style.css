@@ -1,0 +1,524 @@
+
+/* =========================================
+   CONFIGURACIÓN GENERAL
+========================================= */
+
+/* Elimina márgenes y rellenos predeterminados */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Desplazamiento suave entre secciones */
+html {
+    scroll-behavior: smooth;
+}
+
+/* Estilos generales del cuerpo */
+body {
+    font-family: 'Nunito', sans-serif;
+    background-color: #936509;
+    color: #29251f;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   VARIABLES DE COLORES
+========================================= */
+
+:root {
+    --color-principal: #e58b32;
+    --color-secundario: #c75b26;
+    --color-oscuro: #29251f;
+    --color-claro: #fffaf0;
+    --color-desierto: #f4d5a3;
+    --color-texto: #55504a;
+}
+
+
+/* =========================================
+   ENCABEZADO Y NAVEGACIÓN
+========================================= */
+
+.encabezado {
+    width: 100%;
+    min-height: 80px;
+    background-color: var(--color-oscuro);
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 15px 8%;
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+/* Logotipo */
+.logo h1 {
+    color: white;
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: 2px;
+}
+
+.logo span {
+    color: var(--color-principal);
+}
+
+/* Lista de navegación */
+.navegacion ul {
+    display: flex;
+    list-style: none;
+    gap: 30px;
+}
+
+/* Enlaces del menú */
+.navegacion a {
+    color: white;
+    text-decoration: none;
+    font-weight: 700;
+    transition: color 0.3s ease;
+}
+
+.navegacion a:hover {
+    color: var(--color-principal);
+}
+
+
+/* =========================================
+   SECCIÓN PRINCIPAL - HERO
+========================================= */
+
+.hero {
+    min-height: 570px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 70px 10%;
+
+    background: linear-gradient(
+        120deg,
+        #f7d9a8,
+        #e9a45b
+    );
+
+    overflow: hidden;
+}
+
+/* Contenido de texto de la portada */
+.hero-contenido {
+    max-width: 550px;
+}
+
+.etiqueta {
+    display: inline-block;
+
+    background-color: white;
+    color: var(--color-secundario);
+
+    padding: 8px 18px;
+    border-radius: 30px;
+
+    font-size: 14px;
+    font-weight: 800;
+    margin-bottom: 20px;
+}
+
+/* Título principal */
+.hero h2 {
+    font-size: 55px;
+    line-height: 1.1;
+    font-weight: 900;
+    color: var(--color-oscuro);
+    margin-bottom: 20px;
+}
+
+.hero h2 span {
+    display: block;
+    color: var(--color-secundario);
+}
+
+/* Párrafo de presentación */
+.hero p {
+    color: #514335;
+    font-size: 18px;
+    margin-bottom: 30px;
+}
+
+/* Botón principal */
+.boton {
+    display: inline-block;
+
+    background-color: var(--color-oscuro);
+    color: white;
+
+    padding: 14px 28px;
+    border-radius: 30px;
+
+    text-decoration: none;
+    font-weight: 800;
+
+    transition: all 0.3s ease;
+}
+
+.boton:hover {
+    background-color: var(--color-secundario);
+    transform: translateY(-4px);
+}
+
+/* Imagen principal */
+.hero-imagen img {
+    width: 340px;
+    max-width: 100%;
+    object-fit: contain;
+
+    filter: drop-shadow(0 15px 15px rgba(0,0,0,0.2));
+
+    animation: flotar 3s ease-in-out infinite;
+}
+
+/* Animación de flotación */
+@keyframes flotar {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-15px);
+    }
+}
+
+
+/* =========================================
+   ESTILOS GENERALES DE SECCIONES
+========================================= */
+
+.seccion {
+    padding: 90px 10%;
+}
+
+/* Encabezados de sección */
+.titulo-seccion {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.titulo-seccion span,
+.historia-contenido span {
+    color: var(--color-secundario);
+    font-weight: 900;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    font-size: 13px;
+}
+
+.titulo-seccion h2 {
+    font-size: 36px;
+    color: var(--color-oscuro);
+    margin: 10px 0;
+}
+
+.titulo-seccion p {
+    color: var(--color-texto);
+}
+
+
+/* =========================================
+   TARJETAS DE PERSONAJES
+========================================= */
+
+.contenedor-tarjetas {
+    display: grid;
+
+    grid-template-columns: repeat(2, 1fr);
+
+    gap: 35px;
+    max-width: 950px;
+    margin: auto;
+}
+
+/* Diseño de cada tarjeta */
+.tarjeta {
+    background-color: white;
+
+    border-radius: 20px;
+    overflow: hidden;
+
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+
+    transition: transform 0.3s ease,
+                box-shadow 0.3s ease;
+}
+
+/* Efecto al pasar el cursor */
+.tarjeta:hover {
+    transform: translateY(-10px);
+
+    box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+}
+
+/* Contenedor de imágenes */
+.tarjeta-imagen {
+    height: 280px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 25px;
+}
+
+.tarjeta-imagen img {
+    height: 100%;
+    max-width: 100%;
+    object-fit: contain;
+}
+
+/* Fondo de cada personaje */
+.coyote-fondo {
+    background-color: #e9c39a;
+}
+
+.correcaminos-fondo {
+    background-color: #b8d9d5;
+}
+
+/* Información de las tarjetas */
+.tarjeta-contenido {
+    padding: 25px;
+}
+
+.tarjeta-contenido h3 {
+    font-size: 25px;
+    margin-bottom: 10px;
+    color: var(--color-oscuro);
+}
+
+.tarjeta-contenido p {
+    color: var(--color-texto);
+    margin-bottom: 18px;
+}
+
+/* Etiqueta del personaje */
+.personaje-tipo {
+    display: inline-block;
+
+    background-color: #fff0d9;
+    color: var(--color-secundario);
+
+    padding: 6px 14px;
+    border-radius: 20px;
+
+    font-size: 13px;
+    font-weight: 800;
+}
+
+
+/* =========================================
+   SECCIÓN HISTORIA
+========================================= */
+
+.historia {
+    background-color: var(--color-oscuro);
+    color: white;
+
+    text-align: center;
+}
+
+.historia-contenido {
+    max-width: 750px;
+    margin: auto;
+}
+
+.historia-contenido h2 {
+    font-size: 38px;
+    margin: 15px 0 25px;
+    color: white;
+}
+
+.historia-contenido p {
+    color: #ddd2c4;
+    margin-bottom: 18px;
+    font-size: 17px;
+}
+
+
+/* =========================================
+   SECCIÓN CURIOSIDADES
+========================================= */
+
+.lista-curiosidades {
+    display: grid;
+
+    grid-template-columns: repeat(3, 1fr);
+
+    gap: 25px;
+}
+
+/* Tarjetas de curiosidades */
+.curiosidad {
+    background-color: white;
+
+    padding: 30px;
+    border-radius: 15px;
+
+    border-bottom: 5px solid var(--color-principal);
+
+    box-shadow: 0 5px 20px rgba(0,0,0,0.06);
+
+    transition: transform 0.3s ease;
+}
+
+.curiosidad:hover {
+    transform: translateY(-7px);
+}
+
+.curiosidad h3 {
+    color: var(--color-secundario);
+    font-size: 21px;
+    margin-bottom: 15px;
+}
+
+.curiosidad p {
+    color: var(--color-texto);
+}
+
+
+/* =========================================
+   PIE DE PÁGINA
+========================================= */
+
+.pie-pagina {
+    background-color: #1c1915;
+    color: white;
+
+    text-align: center;
+    padding: 45px 20px;
+}
+
+.footer-contenido h2 {
+    font-size: 27px;
+    color: var(--color-principal);
+    margin-bottom: 10px;
+}
+
+.footer-contenido p {
+    color: #d4c9bd;
+    margin-bottom: 20px;
+}
+
+.footer-contenido span {
+    color: #948b81;
+    font-size: 13px;
+}
+
+
+/* =========================================
+   DISEÑO RESPONSIVE - TABLET Y MÓVILES
+========================================= */
+
+/* Adaptación para tablets */
+@media (max-width: 900px) {
+
+    .hero {
+        padding: 60px 6%;
+    }
+
+    .hero h2 {
+        font-size: 42px;
+    }
+
+    .hero-imagen img {
+        width: 260px;
+    }
+
+    .seccion {
+        padding: 70px 6%;
+    }
+
+    .lista-curiosidades {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+/* Adaptación para teléfonos */
+@media (max-width: 600px) {
+
+    /* Encabezado */
+    .encabezado {
+        flex-direction: column;
+        gap: 15px;
+        padding: 20px;
+    }
+
+    .navegacion ul {
+        gap: 14px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .navegacion a {
+        font-size: 13px;
+    }
+
+    /* Portada */
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        padding: 55px 7%;
+    }
+
+    .hero h2 {
+        font-size: 38px;
+    }
+
+    .hero p {
+        font-size: 16px;
+    }
+
+    .hero-imagen {
+        margin-top: 35px;
+    }
+
+    .hero-imagen img {
+        width: 230px;
+    }
+
+    /* Secciones */
+    .seccion {
+        padding: 60px 7%;
+    }
+
+    .titulo-seccion h2 {
+        font-size: 29px;
+    }
+
+    /* Tarjetas */
+    .contenedor-tarjetas {
+        grid-template-columns: 1fr;
+    }
+
+    .tarjeta-imagen {
+        height: 240px;
+    }
+
+    /* Historia */
+    .historia-contenido h2 {
+        font-size: 30px;
+    }
+
+    /* Curiosidades */
+    .lista-curiosidades {
+        grid-template-columns: 1fr;
+    }
+
+}
